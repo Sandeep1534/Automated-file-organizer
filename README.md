@@ -4,14 +4,12 @@ import os
 import shutil
 import logging
 
-# --- Setup logging ---
 logging.basicConfig(
     filename="file_organizer.log",
     level=logging.INFO,
     format="%(asctime)s - %(levelname)s - %(message)s"
 )
 
-# --- Define categories ---
 CATEGORIES = {
     "Documents": [".txt", ".pdf", ".docx", ".xlsx", ".pptx"],
     "Images": [".jpg", ".jpeg", ".png", ".gif"],
@@ -27,19 +25,18 @@ def organize_files(folder_path):
         print("❌ Folder not found!")
         return
 
-    # Loop through files
+    
     for filename in os.listdir(folder_path):
         file_path = os.path.join(folder_path, filename)
 
-        # Skip if it's a folder
+    
         if os.path.isdir(file_path):
             continue
 
-        # Find file extension
+        
         _, ext = os.path.splitext(filename)
         ext = ext.lower()
 
-        # Find matching category
         category = None
         for cat, extensions in CATEGORIES.items():
             if ext in extensions:
@@ -48,11 +45,10 @@ def organize_files(folder_path):
         if category is None:
             category = "Others"
 
-        # Create category folder if not exists
+     
         category_folder = os.path.join(folder_path, category)
         os.makedirs(category_folder, exist_ok=True)
 
-        # Handle duplicate filenames
         new_path = os.path.join(category_folder, filename)
         counter = 1
         while os.path.exists(new_path):
@@ -72,7 +68,6 @@ def organize_files(folder_path):
     print("✅ Files organized successfully!")
 
 
-# --- Run the script ---
 if __name__ == "__main__":
     folder = input("Enter the folder path to organize: ").strip()
     organize_files(folder)
